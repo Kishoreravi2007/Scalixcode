@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+chat_history.json
+.scalixcode_backups/
+_scalixcode_write_test.txt
+.scalixcode/

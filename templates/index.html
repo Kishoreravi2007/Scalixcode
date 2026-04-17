@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScalixCode UI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <div>
+          <h1>ScalixCode</h1>
+          <p>Green themed coding agent interface</p>
+        </div>
+        <div class="header-actions">
+          <button id="themeBtn" type="button">Toggle Theme</button>
+          <button id="healthBtn" type="button">Check API</button>
+          <button id="clearBtn" type="button">Clear Chat</button>
+        </div>
+      </header>
+
+      <section class="meta">
+        <span>Model: <strong>{{ model }}</strong></span>
+        <span>Endpoint: <strong>{{ base_url }}</strong></span>
+      </section>
+
+      <section class="workspace">
+        <aside class="sidebar">
+          <h3>Project Context</h3>
+          <div class="row">
+            <input id="fileSearch" type="text" placeholder="Search files..." />
+            <button id="refreshFilesBtn" type="button">Refresh</button>
+          </div>
+          <select id="fileList" size="10"></select>
+          <div class="row">
+            <button id="addContextBtn" type="button">Add File To Chat</button>
+            <button id="previewFileBtn" type="button">Preview</button>
+          </div>
+
+          <h3>File Editor</h3>
+          <div class="row">
+            <button id="openInEditorBtn" type="button">Open</button>
+            <button id="saveFileBtn" type="button">Save</button>
+          </div>
+          <textarea id="fileEditor" class="file-editor" placeholder="Select a file and click Open..." rows="10"></textarea>
+
+          <h3>Command Runner</h3>
+          <div class="row">
+            <input id="commandInput" type="text" placeholder="e.g. python -m py_compile agent.py" />
+            <button id="runCommandBtn" type="button">Run</button>
+          </div>
+          <pre id="commandOutput" class="command-output"></pre>
+        </aside>
+
+        <div class="chat-panel">
+          <section id="messages" class="messages"></section>
+        </div>
+      </section>
+
+      <form id="chatForm" class="composer">
+        <textarea
+          id="prompt"
+          placeholder="Ask your coding question..."
+          rows="3"
+          required
+        ></textarea>
+        <button type="submit">Send</button>
+      </form>
+      <p id="status" class="status"></p>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
